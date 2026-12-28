@@ -234,4 +234,52 @@ void main() {
     await emit(payload('peer', 'PING'));
     expect(received, ['HELLO', 'PING']);
   });
+
+  test('a host stays advertised for the whole match and turns others away',
+      () async {
+    Future<void> emit(String method, String id, [Status? status]) =>
+        messenger.handlePlatformMessage(
+          eventsChannel.name,
+          const StandardMethodCodec().encodeSuccessEnvelope({
+            'method': 'ad.$method',
+            'endpointId': id,
+            'endpointName': id,
+            if (status != null) 'statusCode': status.index,
+          }),
+          (_) {},
+        );
+
+    messenger.setMockMethodCallHandler(nearbyChannel, (call) async {
+      calls.add(call.method == 'rejectConnection'
+          ? 'reject ${call.arguments['endpointId']}'
+          : call.method);
+      return call.method == 'startAdvertising' ||
+              call.method == 'acceptConnection'
+          ? true
+          : null;
+    });
+
+    final service = P2PService();
+    final asked = <String>[];
+    service.onConnectionRequested = (id, name) => asked.add(id);
+    expect(await service.startHosting('Me'), isTrue);
+    await emit('onConnectionInitiated', 'guest');
+    await service.acceptConnection('guest');
+
+    // On iOS this would remove the Bluetooth service the match runs on.
+    calls.clear();
+    await emit('onConnectionResult', 'guest', Status.CONNECTED);
+    expect(service.connectedEndpointId, 'guest');
+    expect(calls, isNot(contains('stopAdvertising')));
+
+    await emit('onConnectionInitiated', 'stranger');
+    await Future<void>.delayed(Duration.zero);
+    expect(asked, ['guest']);
+    expect(calls, contains('reject stranger'));
+    expect(service.connectedEndpointId, 'guest');
+
+    await emit('onDisconnected', 'guest');
+    expect(service.connectedEndpointId, isNull);
+    expect(calls, contains('stopAdvertising'));
+  });
 }

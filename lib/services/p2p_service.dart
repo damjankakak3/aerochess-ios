@@ -575,6 +575,11 @@ class P2PService {
   }
 
   void _onConnectionInitiated(String id, ConnectionInfo info) {
+    // A host is still visible during the match.
+    if (connectedEndpointId != null) {
+      rejectConnection(id);
+      return;
+    }
     _endpointNames[id] = info.endpointName;
     onConnectionRequested?.call(id, info.endpointName);
   }
@@ -606,7 +611,8 @@ class P2PService {
     connectedEndpointName = _endpointNames[id];
     _setState(P2PState.connected);
     Nearby().stopDiscovery();
-    Nearby().stopAdvertising();
+    // Not stopAdvertising: on iOS that removes the Bluetooth service this
+    // connection runs on, and the guest drops out at once.
     _completeReconnect(true);
     onConnectionAccepted?.call(id, connectedEndpointName ?? '');
   }
@@ -620,6 +626,7 @@ class P2PService {
     connectedEndpointName = null;
     _endpointNames.remove(id);
     _acceptedEndpoints.remove(id);
+    if (_hosting) Nearby().stopAdvertising();
     _setState(P2PState.disconnected);
     onDisconnected?.call(id);
   }
