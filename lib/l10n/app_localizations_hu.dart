@@ -193,7 +193,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get aboutTitle => 'Az alkalmazásról';
 
   @override
-  String get aboutVersion => 'AeroChess v1.1.2 - P2P Offline Sakk';
+  String get aboutVersion => 'AeroChess v1.1.3 - P2P Offline Sakk';
 
   @override
   String get aboutBluetoothP2P => 'Bluetooth P2P kapcsolat';

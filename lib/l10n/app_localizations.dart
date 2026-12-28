@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersion.
   ///
   /// In en, this message translates to:
-  /// **'AeroChess v1.1.2 - P2P Offline Chess'**
+  /// **'AeroChess v1.1.3 - P2P Offline Chess'**
   String get aboutVersion;
 
   /// No description provided for @aboutBluetoothP2P.

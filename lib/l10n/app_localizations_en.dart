@@ -188,7 +188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutTitle => 'About';
 
   @override
-  String get aboutVersion => 'AeroChess v1.1.2 - P2P Offline Chess';
+  String get aboutVersion => 'AeroChess v1.1.3 - P2P Offline Chess';
 
   @override
   String get aboutBluetoothP2P => 'Bluetooth P2P connection';
