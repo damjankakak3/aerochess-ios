@@ -23,3 +23,9 @@ One hosts and plays white, the other joins. iPhone and Android can play each oth
 Grab the [IPA](../../releases/latest) and install it with SideStore or AltStore.
 
 On Android it's on [Google Play](https://play.google.com/store/apps/details?id=hu.dipa.aerochess).
+
+### Source
+
+It's all here. GitHub builds the IPA from this code, so you don't have to trust me. To build it yourself, run `scripts/make-ipa.sh` on a Mac with Flutter.
+
+[AGPL-3.0](LICENSE), except the AeroChess name and logo. The pieces are by therealqtpi, from [Lichess](https://github.com/lichess-org/lila).
