@@ -40,6 +40,7 @@ public class NearbyConnectionsPlugin: NSObject, FlutterPlugin {
   private let bluetooth = BluetoothGate()
 
   public static func register(with registrar: FlutterPluginRegistrar) {
+    NearbyPatches.install()
     let instance = NearbyConnectionsPlugin()
     let messenger = registrar.messenger()
     registrar.addMethodCallDelegate(
