@@ -1,0 +1,2 @@
+NSBluetoothAlwaysUsageDescription = "Az AeroChess Bluetooth-on találja meg az ellenfeled telefonját, és azon játszik vele.";
+NSLocalNetworkUsageDescription = "Az AeroChess ugyanazon a Wi-Fin keresi az ellenfeled telefonját.";

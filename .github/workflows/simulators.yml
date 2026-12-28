@@ -1,0 +1,39 @@
+name: Simulators
+
+# Two simulators find each other and play through the real plugin.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", ".github/workflows/build.yml", "scripts/make-ipa.sh"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  play:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Flutter
+        run: |
+          git clone -q --depth 1 -b 3.44.7 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics --enable-swift-package-manager
+          "$RUNNER_TEMP/flutter/bin/flutter" precache --ios
+      - run: flutter pub get
+      - name: Two simulators play together
+        id: e2e
+        run: scripts/e2e.sh
+      - name: Screenshot of the app
+        if: always() && steps.e2e.outputs.built == 'yes'
+        run: scripts/screenshot.sh
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: checks
+          path: |
+            build/e2e/
+            build/shots/

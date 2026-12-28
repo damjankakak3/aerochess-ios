@@ -1,0 +1,53 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**.md", ".github/workflows/simulators.yml", "scripts/e2e.sh", "scripts/screenshot.sh", "tool/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    permissions:
+      contents: write # release
+      id-token: write # attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Flutter
+        run: |
+          git clone -q --depth 1 -b 3.44.7 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics --enable-swift-package-manager
+          "$RUNNER_TEMP/flutter/bin/flutter" precache --ios
+      - run: flutter pub get
+      - name: Tests
+        run: flutter analyze && flutter test
+      - name: IPA
+        run: scripts/make-ipa.sh
+      - uses: actions/upload-artifact@v5
+        with:
+          name: AeroChess
+          path: build/*.ipa
+      - name: Prove where the IPA was built
+        if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: build/*.ipa
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --force origin "$GITHUB_REF:$GITHUB_REF"
+          gh release create "$GITHUB_REF_NAME" build/*.ipa -t "AeroChess ${GITHUB_REF_NAME#v}" --notes-from-tag

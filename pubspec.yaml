@@ -1,0 +1,51 @@
+name: aerochess
+description: AeroChess for iOS
+publish_to: 'none'
+version: 1.1.2+2
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  cupertino_icons: ^1.0.2
+  chess: ^0.7.0
+  flutter_svg: ^2.0.10
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  nearby_connections:
+    path: packages/nearby_connections
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - LICENSE
+    - assets/pieces/pixel/
+    - assets/fonts/OFL-InstrumentSans.txt
+    - assets/fonts/OFL-Jersey15.txt
+
+  fonts:
+    - family: InstrumentSans
+      fonts:
+        - asset: assets/fonts/InstrumentSans-400.ttf
+          weight: 400
+        - asset: assets/fonts/InstrumentSans-500.ttf
+          weight: 500
+        - asset: assets/fonts/InstrumentSans-600.ttf
+          weight: 600
+        - asset: assets/fonts/InstrumentSans-700.ttf
+          weight: 700
+    # Chess clocks and result marks only; matches the pixel pieces.
+    - family: Jersey15
+      fonts:
+        - asset: assets/fonts/Jersey15-Regular.ttf

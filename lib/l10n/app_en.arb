@@ -1,0 +1,208 @@
+{
+  "@@locale": "en",
+  "retryingResultSave": "Could not save the result. Retrying…",
+  "pendingResult": "Result awaiting delivery",
+  "dismissResultReminder": "Dismiss reminder",
+  "syncingMatch": "Checking the match",
+  "waitingForPosition": "Waiting for both boards to agree. The clock is paused.",
+  "incompatiblePeer": "Both phones need the updated version of AeroChess to play together.",
+  "recoveryPaused": "Could not reconnect. Try again or return to the menu.",
+  "drawOfferFailed": "Draw offer not confirmed. You can try again.",
+  "resign": "Resign",
+  "resignConfirm": "Resign this game?",
+  "reasonResigned": "You resigned.",
+  "waitingResult": "Waiting for the host to confirm the result.",
+  "errorPermissionCheckFailed": "Failed to verify permissions.",
+  "errorAdvertisingFailed": "Failed to start advertising the game.",
+  "errorDiscoveryFailed": "Failed to start searching for nearby players.",
+  "errorConnectionRequestNotStarted": "The connection request could not be initiated.",
+  "errorConnectionRequestFailed": "The connection request failed.",
+  "errorAcceptConnectionFailed": "Failed to accept the connection request.",
+  "errorConnectionRejectedOrDropped": "The connection was rejected or dropped by the other device.",
+  "opponentFallbackName": "Opponent",
+  "playerFallbackName": "Player",
+  "meFallbackName": "Me",
+  "connectionRequestTitle": "Connection request",
+  "connectionRequestMessage": "{endpointName} would like to play with you.",
+  "@connectionRequestMessage": {
+    "placeholders": {
+      "endpointName": {
+        "type": "String"
+      }
+    }
+  },
+  "reject": "Reject",
+  "accept": "Accept",
+  "decline": "Decline",
+  "statusInitializing": "Initializing...",
+  "statusWaitingForOpponent": "Waiting for opponent",
+  "statusSearchingDevices": "Searching for devices",
+  "statusConnecting": "Connecting...",
+  "statusConnected": "Connected!",
+  "statusDisconnected": "Connection lost",
+  "statusError": "An error occurred",
+  "statusReconnecting": "Reconnecting...",
+  "appBarHosting": "Hosting",
+  "appBarSearching": "Searching",
+  "callSignLabel": "Call sign:  ",
+  "shareYourNameHint": "Share your name with your opponent!",
+  "retry": "Retry",
+  "noNearbyDevices": "No nearby devices",
+  "ensureOpponentOpenedApp": "Make sure your opponent has also opened the app!",
+  "connectButton": "Connect",
+  "snackbarUsernameSaved": "Username saved!",
+  "snackbarHistoryCleared": "History cleared!",
+  "appBarSettings": "Settings",
+  "usernameTitle": "Username",
+  "labelName": "Name",
+  "hintOpponentFindsYou": "Your opponent will find you by this name",
+  "save": "Save",
+  "matchHistoryTitle": "Match history",
+  "clearHistoryWarning": "All previous match history will be permanently deleted.",
+  "clearHistory": "Clear history",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "aboutTitle": "About",
+  "aboutVersion": "AeroChess v1.1.2 - P2P Offline Chess",
+  "aboutBluetoothP2P": "Bluetooth P2P connection",
+  "aboutNoInternetNeeded": "No internet required",
+  "aboutPieces": "Pieces by therealqtpi (Lichess)",
+  "aboutLicenses": "Licenses",
+  "emptyHistoryMessage": "You haven't played any matches yet.",
+  "snackbarStaleResume": "The previous game had already ended, so a new game is starting.",
+  "snackbarReconnectSuccess": "Reconnected successfully!",
+  "reasonConnectionNotRestored": "The connection could not be restored.",
+  "reasonYourTimeExpired": "Your time has expired.",
+  "reasonOpponentTimeExpired": "The opponent's time has expired.",
+  "reasonCheckmate": "Checkmate!",
+  "reasonStalemate": "Draw - stalemate.",
+  "reasonInsufficientMaterial": "Draw - insufficient material for checkmate.",
+  "reasonThreefoldRepetition": "Draw - threefold repetition.",
+  "reasonFiftyMoveRule": "Draw - fifty-move rule.",
+  "reasonOpponentResigned": "{opponentName} resigned.",
+  "@reasonOpponentResigned": {
+    "placeholders": {
+      "opponentName": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonTimeExpired": "Time has expired.",
+  "reasonDrawByAgreement": "Draw - by agreement.",
+  "snackbarDrawDeclined": "The opponent declined the draw.",
+  "resultTitleWin": "You won!",
+  "resultTitleLoss": "You lost",
+  "resultTitleAbandoned": "Game interrupted",
+  "resultTitleDraw": "Draw",
+  "drawOfferTitle": "Draw offer",
+  "drawOfferMessage": "{opponentName} offered a draw.",
+  "@drawOfferMessage": {
+    "placeholders": {
+      "opponentName": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarDrawOfferSent": "Draw offer sent.",
+  "drawButtonLabel": "Draw",
+  "reconnectOverlayTitle": "Connection lost",
+  "reconnectOverlaySubtitle": "Attempting to reconnect...",
+  "reconnectCountdownSeconds": "{countdown} sec",
+  "@reconnectCountdownSeconds": {
+    "placeholders": {
+      "countdown": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonExitedReconnect": "You exited the reconnection.",
+  "exit": "Exit",
+  "yourTurn": "Your turn",
+  "opponentTurn": "Opponent's turn",
+  "backToMenu": "Back to menu",
+  "welcomeGreeting": "Hi, {username}",
+  "@welcomeGreeting": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipMatchHistory": "Match history",
+  "tooltipSettings": "Settings",
+  "createGameTitle": "Host a game",
+  "createGameSubtitle": "You play white. Your friend joins from their phone.",
+  "joinGameTitle": "Join a game",
+  "joinGameSubtitle": "You play black. Pick a host from the list.",
+  "interruptedMatchTitle": "Interrupted match",
+  "interruptedMatchOpponent": "Opponent: {opponentName}",
+  "@interruptedMatchOpponent": {
+    "placeholders": {
+      "opponentName": {
+        "type": "String"
+      }
+    }
+  },
+  "resume": "Resume",
+  "discardSavedMatch": "Discard saved match",
+  "onboardingSubtitle": "Play chess with your friends over Bluetooth, without internet or an account.",
+  "labelUsername": "Username",
+  "getStarted": "Get started",
+  "promotionTitle": "Promotion",
+  "permPrimerTitle": "Play with someone nearby",
+  "permPrimerBody": "Your phones talk to each other directly over Bluetooth and Wi-Fi. Your iPhone will ask you about this in a moment.",
+  "permNearbyTitle": "Bluetooth",
+  "permNearbyBody": "Lets AeroChess see your friend's phone and connect to it.",
+  "permNetworkTitle": "Local network",
+  "permNetworkBody": "Helps you find each other faster when you're on the same Wi-Fi.",
+  "permPrivacyTitle": "Nothing leaves your phones",
+  "permPrivacyBody": "Moves go straight to the other phone. You don't need an account or an internet connection.",
+  "permContinue": "Continue",
+  "permNotNow": "Not now",
+  "permNeededTitle": "AeroChess can't see nearby phones",
+  "permNeededBody": "Without this permission it can't find your opponent. You can allow it now.",
+  "permBlockedTitle": "Permission is turned off",
+  "permBlockedBody": "In Settings, allow Bluetooth and Local Network for AeroChess, then come back here.",
+  "permAllow": "Allow",
+  "permOpenSettings": "Open Settings",
+  "bluetoothOffTitle": "Bluetooth is off",
+  "bluetoothOffBody": "Turn it on and AeroChess will start looking for your opponent.",
+  "bluetoothTurnOn": "Turn on Bluetooth",
+  "recentGamesTitle": "Recent games",
+  "seeAllGames": "See all",
+  "resultLetterWin": "W",
+  "resultLetterLoss": "L",
+  "resultLetterDraw": "D",
+  "resultWonAgainst": "Won against {opponent}",
+  "resultLostAgainst": "Lost to {opponent}",
+  "resultDrawWith": "Draw with {opponent}",
+  "resultAbandonedWith": "Unfinished with {opponent}",
+  "@resultWonAgainst": {
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultLostAgainst": {
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultDrawWith": {
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultAbandonedWith": {
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  }
+}
