@@ -99,7 +99,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -165,7 +164,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-
             Card(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

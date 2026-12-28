@@ -68,8 +68,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
     final licenses = find.text('Licenses');
-    await tester.scrollUntilVisible(licenses, 100,
-        scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(licenses);
+    await tester.pumpAndSettle();
     expect(find.text('Pieces by therealqtpi (Lichess)'), findsOneWidget);
     await tester.tap(licenses);
     await tester.pump();

@@ -8,7 +8,8 @@ import 'package:aerochess/widgets/promotion_dialog.dart';
 import 'package:aerochess/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets('ChessBoardWidget renders and displays pieces', (WidgetTester tester) async {
+  testWidgets('ChessBoardWidget renders and displays pieces',
+      (WidgetTester tester) async {
     final game = ch.Chess();
 
     await tester.pumpWidget(
@@ -26,7 +27,8 @@ void main() {
     );
 
     expect(find.byType(ChessBoardWidget), findsOneWidget);
-    expect(find.byType(Text), findsNothing); // No rank/file labels on the board.
+    expect(
+        find.byType(Text), findsNothing); // No rank/file labels on the board.
 
     expect(game.get('e2'), isNotNull);
     expect(game.get('e2')!.type, equals(ch.PieceType.PAWN));
