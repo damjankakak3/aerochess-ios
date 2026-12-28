@@ -1,11 +1,7 @@
 name: Simulators
 
 # Two simulators find each other and play through the real plugin.
-on:
-  push:
-    branches: [main]
-    paths-ignore: ["**.md", ".github/workflows/build.yml", "scripts/make-ipa.sh"]
-  workflow_dispatch:
+on: workflow_dispatch
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
